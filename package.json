@@ -1,0 +1,17 @@
+{
+  "name": "checkout-stream-console",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/checkout_stream_console.ts",
+    "test": "tsx --test src/checkout_stream_console.test.ts"
+  },
+  "dependencies": {
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
