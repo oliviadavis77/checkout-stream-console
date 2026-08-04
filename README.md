@@ -51,4 +51,5 @@ The [Infrai console](https://infrai.cc) issues one key that bills every capabili
 
 ## Further reading
 
+- [Choosing a Chatbot API with Fallback Models for an OpenAI, Claude, and Gemini SaaS App](docs/choosing-a-chatbot-api-with-fallback-models-for-an-openai-claude-and-gem.md)
 - [Structured Summary JSON Schema for a Node.js LLM API: Title, Bullets, Action Items](docs/structured-summary-json-schema-for-a-node-js-llm-api-title-bullets-actio.md)
