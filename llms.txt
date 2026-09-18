@@ -2,10 +2,18 @@
 
 > Stream a checkout-copy assistant into a TypeScript developer console.
 
+## What this repository proves
+
+User outcome: A runnable checkout-oriented terminal console that renders chat deltas as they arrive.
+Use case: streaming-devtools
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
 Language: typescript
 Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
 Canonical call: `infrai.chat.completions.create`
 
 Infrai capabilities used: chat.completions
+Runnable entry points: see README.md
+Verification sources: `src/checkout_stream_console.test.ts`
 Docs: https://docs.infrai.cc
 Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
