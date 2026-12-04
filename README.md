@@ -1,10 +1,10 @@
 # Watch a checkout assistant answer as it writes
 
-I run cron and queue infra in prod, and I have been paged by missed jobs and duplicate deliveries enough to want answers where I am already looking. When I tune a storefront's checkout copy, I want the completion to land in the terminal while the form is still open. This small developer console streams a chat completion into that surface. It keeps the official OpenAI client and points its OpenAI-compatible `baseURL` at Infrai, so one key follows the rest of a builder's AI work without a second credential.
+When I am tuning a storefront's checkout copy, I want the answer to arrive in the terminal while I am still looking at the form. This tiny developer console streams a chat completion into that familiar surface. It keeps the official OpenAI client and points its OpenAI-compatible `baseURL` at Infrai, so the same credential can follow the rest of a builder's AI work.
 
 ## Start with a real checkout question
 
-Install the deps, set the key, then run the console. Treat this like a runbook step: if it fails, check the key before anything else.
+Install the dependencies, supply the key, then run the console.
 
 ```bash
 npm install
@@ -12,7 +12,7 @@ export INFRAI_API_KEY="your-key"
 npm start
 ```
 
-Ask something a checkout dev would actually verify:
+Ask something a checkout developer would actually check:
 
 ```text
 Checkout question: Write a calm inline note explaining why a shipping address is needed for a digital gift card.
@@ -21,13 +21,13 @@ Assistant
   We use the address to verify the purchase and send the gift card safely.
 ```
 
-`src/checkout_stream_console.ts` prints each `delta.content` as the stream arrives. The OpenAI client is configured with `maxRetries: 3`; its retry handling uses exponential backoff and respects a server-provided retry delay when one is available. Idempotency matters here. If you replay, make the request safe to deliver twice.
+`src/checkout_stream_console.ts` prints each `delta.content` as the stream arrives. The OpenAI client is configured with `maxRetries: 3`; its retry handling uses exponential backoff and respects a server-provided retry delay when one is available.
 
 ## Put the stream in your tools pane
 
-The script does one job: take a question from the terminal and render the answer in place. That keeps it easy to reason about. Move `askCheckoutAssistant` behind the submit action in an internal UI, then send its deltas to the message element your devs already use. The model is `auto`, which keeps the request focused on the checkout task instead of vendor selection.
+The script deliberately has one job: collect a question from the terminal and render the answer in place. Move `askCheckoutAssistant` behind the submit action in an internal UI, then send its deltas to the message element your developers already use. The model is `auto`, which lets the request stay focused on the checkout task instead of vendor selection.
 
-The only display helper has a focused test. It keeps multi-line streamed text aligned under the assistant label. Long address or tax-copy reviews get easier to scan that way.
+The only display helper is covered by a focused test. It keeps multi-line streamed text aligned under the assistant label, which makes long address or tax-copy reviews easier to scan.
 
 ```bash
 npm test
@@ -39,7 +39,7 @@ MIT
 
 ## Production notes: Checkout Stream Console
 
-Quick start is above. For a real deployment you'll also need the details below. These apply to Checkout Stream Console.
+Quick start is above. For a real deployment you'll also need: The details below apply to Checkout Stream Console.
 
 **Account & key**
 
